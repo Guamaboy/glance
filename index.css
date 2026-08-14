@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/*
+  Design tokens. These used to live in the inline `tailwind.config` script in
+  index.html, back when Tailwind was compiled in the browser via the CDN.
+*/
+@theme {
+  --color-background: #121212;
+  --color-surface: #1e1e1e;
+  --color-text: #e0e0e0;
+  --color-accent: #ff4444;
+
+  /* System stacks — no webfont requests. The reader font was always local. */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --font-reader: Georgia, "Times New Roman", Times, serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+  }
+
+  /* Tailwind v4's Preflight sets buttons to cursor:default. Restore the pointer. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /*
+    The seek slider is a visually hidden <input type=range> layered over custom
+    divs, so it only needs its native chrome stripped — no thumb/track skinning.
+  */
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+  }
+}
+
+/* Minimalist scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+  border: 2px solid var(--color-surface);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox equivalent */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
