@@ -326,7 +326,7 @@ export const InputArea: React.FC<InputAreaProps> = ({ onStart, onTextChange, isR
             onChange={handleTextChange}
             onBlur={handleBlur}
             placeholder="Paste text or click button to load demo..."
-            className={`w-full h-full bg-transparent text-text placeholder:text-gray-400 p-6 text-lg leading-relaxed font-reader resize-none focus:outline-none whitespace-pre-wrap transition-opacity duration-300 block ${
+            className={`w-full h-full bg-transparent text-text placeholder:text-gray-400 p-6 text-lg leading-relaxed font-reader resize-none focus:outline-hidden whitespace-pre-wrap transition-opacity duration-300 block ${
               showTextarea ? 'opacity-100 z-10' : 'opacity-0 z-0 absolute inset-0 pointer-events-none'
             }`}
             spellCheck={false}
